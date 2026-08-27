@@ -307,23 +307,6 @@ window.TRIP = {
             },
           ],
         },
-        {
-          name: "博罗市场",
-          nameEn: "Borough Market",
-          image: "images/borough-market.jpg",
-          body: "伦敦桥脚边的有顶市集，铁架屋顶下是芝士、面包和时令水果。和塔桥、泰特现代同在南岸一线，南华克大教堂就在旁边。中午最热闹。具体点什么，看当天文末的吃饭推荐。",
-          tips: "周三到周六最完整。从伦敦桥站出来即到。",
-          links: [
-            {
-              label: "Borough Market 官网",
-              href: "https://boroughmarket.org.uk/",
-            },
-            {
-              label: "中文维基",
-              href: "https://zh.wikipedia.org/wiki/博罗市场",
-            },
-          ],
-        },
       ],
       eat: {
         name: "博罗市场",

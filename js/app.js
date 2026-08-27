@@ -116,6 +116,37 @@
     return attractionHtml({ ...day.eat, role: "eat" });
   }
 
+  function renderDayJumps() {
+    const wrap = document.getElementById("day-jumps");
+    wrap.innerHTML = "";
+    window.TRIP.days.forEach((day) => {
+      const btn = document.createElement("button");
+      btn.className = "day-jump";
+      btn.type = "button";
+      btn.dataset.id = String(day.id);
+      const eat = day.eat ? day.eat.name : "";
+      btn.innerHTML = `
+        <span class="jump-num">D${day.id}</span>
+        <span class="jump-title">${day.title}</span>
+        ${eat ? `<span class="jump-eat">吃 · ${eat}</span>` : ""}`;
+      btn.addEventListener("click", () => openDay(day.id));
+      wrap.appendChild(btn);
+    });
+  }
+
+  function markCurrent(id) {
+    document.querySelectorAll(".day-row").forEach((el) => {
+      el.classList.toggle("on", Number(el.dataset.id) === id);
+    });
+    document.querySelectorAll(".day-jump").forEach((el) => {
+      el.classList.toggle("on", Number(el.dataset.id) === id);
+    });
+    const jump = document.querySelector(`.day-jump[data-id="${id}"]`);
+    if (jump) jump.scrollIntoView({ block: "nearest" });
+    const row = document.querySelector(`.day-row[data-id="${id}"]`);
+    if (row) row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
   function renderPanel(day) {
     if (window.TripMap.destroyLocator) window.TripMap.destroyLocator();
     panelBody.innerHTML = `
@@ -133,12 +164,9 @@
     `;
     panel.classList.add("open");
     document.body.style.overflow = "hidden";
+    document.body.classList.add("panel-open");
     panelBody.scrollTop = 0;
-    document.querySelectorAll(".day-row").forEach((el) => {
-      el.classList.toggle("on", Number(el.dataset.id) === day.id);
-    });
-    const row = document.querySelector(`.day-row[data-id="${day.id}"]`);
-    if (row) row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    markCurrent(day.id);
     if (routes && window.TripMap.renderLocator) {
       window.TripMap.renderLocator(
         document.getElementById("day-locator-map"),
@@ -156,7 +184,6 @@
     if (!day) return;
     current = id;
     renderPanel(day);
-    document.getElementById("btn-all").classList.remove("on");
     if (routes) window.TripMap.selectDay(id, routes);
   }
 
@@ -164,21 +191,12 @@
     if (window.TripMap.destroyLocator) window.TripMap.destroyLocator();
     panel.classList.remove("open");
     document.body.style.overflow = "";
+    document.body.classList.remove("panel-open");
     document
-      .querySelectorAll(".day-row")
+      .querySelectorAll(".day-row, .day-jump")
       .forEach((el) => el.classList.remove("on"));
-    document.getElementById("btn-all").classList.add("on");
     if (routes) window.TripMap.showAll();
     current = null;
-  }
-
-  function openGoogle() {
-    const id = current || 2;
-    const stops = window.TRIP.googleStops[id] || ["London, UK"];
-    const url =
-      "https://www.google.com/maps/dir/" +
-      stops.map(encodeURIComponent).join("/");
-    window.open(url, "_blank");
   }
 
   function openDayFromMap(id, sourceEl) {
@@ -219,8 +237,6 @@
   window.openDay = openDay;
   window.openDayFromMap = openDayFromMap;
 
-  document.getElementById("btn-all").addEventListener("click", closePanel);
-  document.getElementById("btn-google").addEventListener("click", openGoogle);
   panel.addEventListener("click", (e) => {
     if (
       e.target.dataset.close !== undefined ||
@@ -239,6 +255,7 @@
     if (e.key === "ArrowRight" && current < 20) openDay(current + 1);
   });
 
+  renderDayJumps();
   renderItinerary();
 
   if (routes) {
