@@ -141,31 +141,40 @@
     document.querySelectorAll(".day-jump").forEach((el) => {
       el.classList.toggle("on", Number(el.dataset.id) === id);
     });
-    const jump = document.querySelector(`.day-jump[data-id="${id}"]`);
-    if (jump) jump.scrollIntoView({ block: "nearest" });
-    const row = document.querySelector(`.day-row[data-id="${id}"]`);
-    if (row) row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (window.matchMedia("(min-width: 901px)").matches) {
+      const jump = document.querySelector(`.day-jump[data-id="${id}"]`);
+      if (jump) jump.scrollIntoView({ block: "nearest" });
+      const row = document.querySelector(`.day-row[data-id="${id}"]`);
+      if (row) row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
   }
 
   function renderPanel(day) {
     if (window.TripMap.destroyLocator) window.TripMap.destroyLocator();
     panelBody.innerHTML = `
       <div class="panel-toolbar">
-        <button class="ghost" type="button" data-close>关闭</button>
+        <button class="panel-close" type="button" data-close>← 返回</button>
         <div class="nav-btns">
           <button class="ghost" type="button" data-prev ${day.id === 1 ? "disabled" : ""}>上一天</button>
           <button class="ghost" type="button" data-next ${day.id === 20 ? "disabled" : ""}>下一天</button>
         </div>
       </div>
-      <p class="day-kicker"><strong>D${day.id}</strong> · 住宿 ${day.stay} · 里程 ${day.distance} · 行车 ${day.drive}</p>
-      ${locatorHtml(day)}
-      ${day.attractions.map(attractionHtml).join("")}
-      ${eatHtml(day)}
+      <div class="panel-scroll">
+        <p class="day-kicker"><strong>D${day.id}</strong> · 住宿 ${day.stay} · 里程 ${day.distance} · 行车 ${day.drive}</p>
+        ${locatorHtml(day)}
+        ${day.attractions.map(attractionHtml).join("")}
+        ${eatHtml(day)}
+      </div>
+      <div class="panel-dock">
+        <button type="button" data-close>返回行程</button>
+      </div>
     `;
     panel.classList.add("open");
     document.body.style.overflow = "hidden";
     document.body.classList.add("panel-open");
     panelBody.scrollTop = 0;
+    const scroller = panelBody.querySelector(".panel-scroll");
+    if (scroller) scroller.scrollTop = 0;
     markCurrent(day.id);
     if (routes && window.TripMap.renderLocator) {
       window.TripMap.renderLocator(
@@ -179,15 +188,21 @@
     panelBody.classList.add("enter");
   }
 
-  function openDay(id) {
+  function openDay(id, opts) {
     const day = window.TRIP.days[id - 1];
     if (!day) return;
     current = id;
     renderPanel(day);
     if (routes) window.TripMap.selectDay(id, routes);
+    if (!opts || !opts.fromPop) {
+      const state = { panel: true, day: id };
+      if (history.state && history.state.panel) history.replaceState(state, "");
+      else history.pushState(state, "");
+    }
   }
 
-  function closePanel() {
+  function closePanel(opts) {
+    const wasOpen = panel.classList.contains("open");
     if (window.TripMap.destroyLocator) window.TripMap.destroyLocator();
     panel.classList.remove("open");
     document.body.style.overflow = "";
@@ -197,6 +212,14 @@
       .forEach((el) => el.classList.remove("on"));
     if (routes) window.TripMap.showAll();
     current = null;
+    if (
+      wasOpen &&
+      !(opts && opts.fromPop) &&
+      history.state &&
+      history.state.panel
+    ) {
+      history.back();
+    }
   }
 
   function openDayFromMap(id, sourceEl) {
@@ -239,20 +262,25 @@
 
   panel.addEventListener("click", (e) => {
     if (
-      e.target.dataset.close !== undefined ||
+      e.target.closest("[data-close]") ||
       e.target.classList.contains("panel-backdrop")
     )
       closePanel();
-    if (e.target.dataset.prev !== undefined && current > 1)
-      openDay(current - 1);
-    if (e.target.dataset.next !== undefined && current < 20)
-      openDay(current + 1);
+    if (e.target.closest("[data-prev]") && current > 1) openDay(current - 1);
+    if (e.target.closest("[data-next]") && current < 20) openDay(current + 1);
   });
   document.addEventListener("keydown", (e) => {
     if (!panel.classList.contains("open")) return;
     if (e.key === "Escape") closePanel();
     if (e.key === "ArrowLeft" && current > 1) openDay(current - 1);
     if (e.key === "ArrowRight" && current < 20) openDay(current + 1);
+  });
+  window.addEventListener("popstate", () => {
+    if (history.state && history.state.panel && history.state.day) {
+      openDay(history.state.day, { fromPop: true });
+    } else {
+      closePanel({ fromPop: true });
+    }
   });
 
   renderDayJumps();
