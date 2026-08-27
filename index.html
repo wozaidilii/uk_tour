@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>英伦苏格兰全景大环游 · 20 日行程</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top">英伦苏格兰 · 20 日</a>
+      <nav class="nav">
+        <a href="#map-section">地图</a>
+        <a href="#england">英格兰</a>
+        <a href="#lakes">湖区</a>
+        <a href="#scotland">苏格兰</a>
+        <a href="#south">南返</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="top">
+      <img src="images/cover.jpg" alt="英国与苏格兰风景" />
+      <div class="hero-veil"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">The Grand British &amp; Scotland Tour</p>
+        <h1>英伦苏格兰<br /><em>全景大环游</em></h1>
+        <p class="lede">
+          20
+          天从伦敦出发，经科茨沃尔德、巴斯、湖区、爱丁堡与天空岛，再沿峰区、剑桥与七姐妹白崖返回。点开每一天，看景点介绍与配图。
+        </p>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><b>20 天</b><span>行程</span></div>
+      <div class="stat"><b>3,240 km</b><span>表列里程</span></div>
+      <div class="stat"><b>15 地</b><span>住宿</span></div>
+      <div class="stat"><b>英格兰 + 苏格兰</b><span>覆盖</span></div>
+    </section>
+
+    <section class="map-wrap" id="map-section">
+      <aside class="map-side">
+        <h2>路线</h2>
+        <p>
+          蓝线沿真实公路绘制。点开行程某一天，地图会放大到当日路段，右侧同时出现景点详解。
+        </p>
+        <div class="chip-row">
+          <button class="chip on" id="btn-all" type="button">看全程</button>
+          <button class="chip" id="btn-google" type="button">
+            当天 Google 地图
+          </button>
+        </div>
+      </aside>
+      <div id="map" role="img" aria-label="二十日自驾路线图"></div>
+    </section>
+
+    <div id="days" class="days"></div>
+
+    <div class="panel" id="panel">
+      <button
+        class="panel-backdrop"
+        type="button"
+        aria-label="关闭详情"
+      ></button>
+      <div class="panel-body" id="panel-body"></div>
+    </div>
+
+    <footer class="site-footer">
+      <span>景点介绍与配图整理自《英国苏格兰20天景点导览》。</span>
+      <span>地图 © OpenStreetMap · 路线为示意驾驶路径</span>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/routes.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
