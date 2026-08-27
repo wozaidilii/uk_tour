@@ -8,23 +8,116 @@ window.TRIP = {
     { value: "英格兰 + 苏格兰", label: "覆盖" },
   ],
   overnights: [
-    { name: "伦敦", days: "D1 · D19–20", lat: 51.5074, lon: -0.1278, n: "1" },
-    { name: "牛津", days: "D2", lat: 51.752, lon: -1.2577, n: "2" },
-    { name: "科茨沃尔德", days: "D3", lat: 51.884, lon: -1.759, n: "3" },
-    { name: "巴斯", days: "D4", lat: 51.3811, lon: -2.359, n: "4" },
-    { name: "曼彻斯特", days: "D5", lat: 53.4808, lon: -2.2426, n: "5" },
-    { name: "温德米尔", days: "D6–7", lat: 54.3806, lon: -2.907, n: "6" },
-    { name: "约克", days: "D8", lat: 53.9591, lon: -1.0815, n: "8" },
-    { name: "爱丁堡", days: "D9–10", lat: 55.9533, lon: -3.1883, n: "9" },
-    { name: "威廉堡", days: "D11", lat: 56.8198, lon: -5.1052, n: "11" },
-    { name: "天空岛", days: "D12–13", lat: 57.4125, lon: -6.1942, n: "12" },
-    { name: "因弗内斯", days: "D14", lat: 57.4778, lon: -4.2247, n: "14" },
-    { name: "格拉斯哥", days: "D15", lat: 55.8642, lon: -4.2518, n: "15" },
-    { name: "峰区", days: "D16", lat: 53.213, lon: -1.675, n: "16" },
-    { name: "剑桥", days: "D17", lat: 52.2053, lon: 0.1218, n: "17" },
-    { name: "布莱顿", days: "D18", lat: 50.8225, lon: -0.1372, n: "18" },
+    {
+      name: "伦敦",
+      days: "D1 · D19–20",
+      lat: 51.5074,
+      lon: -0.1278,
+      n: "1",
+    },
+    {
+      name: "牛津",
+      days: "D2",
+      lat: 51.752,
+      lon: -1.2577,
+      n: "2",
+    },
+    {
+      name: "科茨沃尔德",
+      days: "D3",
+      lat: 51.884,
+      lon: -1.759,
+      n: "3",
+    },
+    {
+      name: "巴斯",
+      days: "D4",
+      lat: 51.3811,
+      lon: -2.359,
+      n: "4",
+    },
+    {
+      name: "曼彻斯特",
+      days: "D5",
+      lat: 53.4808,
+      lon: -2.2426,
+      n: "5",
+    },
+    {
+      name: "温德米尔",
+      days: "D6–7",
+      lat: 54.3806,
+      lon: -2.907,
+      n: "6",
+    },
+    {
+      name: "约克",
+      days: "D8",
+      lat: 53.9591,
+      lon: -1.0815,
+      n: "8",
+    },
+    {
+      name: "爱丁堡",
+      days: "D9–10",
+      lat: 55.9533,
+      lon: -3.1883,
+      n: "9",
+    },
+    {
+      name: "威廉堡",
+      days: "D11",
+      lat: 56.8198,
+      lon: -5.1052,
+      n: "11",
+    },
+    {
+      name: "天空岛",
+      days: "D12–13",
+      lat: 57.4125,
+      lon: -6.1942,
+      n: "12",
+    },
+    {
+      name: "因弗内斯",
+      days: "D14",
+      lat: 57.4778,
+      lon: -4.2247,
+      n: "14",
+    },
+    {
+      name: "格拉斯哥",
+      days: "D15",
+      lat: 55.8642,
+      lon: -4.2518,
+      n: "15",
+    },
+    {
+      name: "峰区",
+      days: "D16",
+      lat: 53.213,
+      lon: -1.675,
+      n: "16",
+    },
+    {
+      name: "剑桥",
+      days: "D17",
+      lat: 52.2053,
+      lon: 0.1218,
+      n: "17",
+    },
+    {
+      name: "布莱顿",
+      days: "D18",
+      lat: 50.8225,
+      lon: -0.1372,
+      n: "18",
+    },
   ],
   waypoints: [
+    { name: "海德公园", lat: 51.5073, lon: -0.1657, day: 1 },
+    { name: "博罗市场", lat: 51.5055, lon: -0.091, day: 1 },
+    { name: "泰特现代", lat: 51.5077, lon: -0.0994, day: 1 },
     { name: "温莎城堡", lat: 51.4839, lon: -0.6044 },
     { name: "拜伯里", lat: 51.7586, lon: -1.8328 },
     { name: "巨石阵", lat: 51.1789, lon: -1.8262 },
@@ -44,7 +137,7 @@ window.TRIP = {
     { name: "坎特伯雷", lat: 51.2802, lon: 1.0789 },
   ],
   googleStops: {
-    1: ["London, UK"],
+    1: ["London, UK", "Hyde Park, London", "Borough Market", "Tate Modern"],
     2: ["London, UK", "Windsor Castle", "Oxford, UK"],
     3: ["Oxford, UK", "Bourton-on-the-Water", "Bibury, UK"],
     4: ["Bourton-on-the-Water", "Bath, UK", "Stonehenge"],
@@ -151,15 +244,32 @@ window.TRIP = {
         },
         {
           name: "大英博物馆",
-          nameEn: "British Museum · Tate",
+          nameEn: "British Museum",
           image: "images/british-museum.jpg",
-          body: "馆藏覆盖两百万年人类史，罗塞塔石碑、帕台农雕塑、埃及木乃伊是最挤的三厅。大中庭的玻璃顶本身也值得抬头看。若还想换口味：泰特现代在河对岸发电厂里，泰特不列颠则是透纳作品最集中的地方。",
-          tips: "免费入场，热门特展另收费。建议预留 2–3 小时，只抓埃及厅 + 希腊厅 + 启蒙厅，不要试图走完。周末上午开门后立刻进，比下午轻松。",
+          body: "馆藏覆盖两百万年人类史，罗塞塔石碑、帕台农雕塑、埃及木乃伊是最挤的三厅。大中庭的玻璃顶本身也值得抬头看。不必试图走完，选定两三厅就已经很满。",
+          tips: "免费入场，热门特展另收费。建议预留 2–3 小时，只抓埃及厅 + 希腊厅 + 启蒙厅。周末上午开门后立刻进，比下午轻松。",
           links: [
             { label: "大英博物馆官网", href: "https://www.britishmuseum.org/" },
             {
               label: "中文维基",
               href: "https://zh.wikipedia.org/wiki/大英博物馆",
+            },
+          ],
+        },
+        {
+          name: "泰特现代美术馆",
+          nameEn: "Tate Modern",
+          image: "images/tate-modern.jpg",
+          body: "坐落在泰晤士河南岸旧发电厂里，涡轮机大厅本身就是一件作品。馆藏以 1900 年之后的国际现代与当代艺术为主，免费常设展足够消磨一下午。想看透纳再去河上游的泰特不列颠。",
+          tips: "常设展免费，特展另收费。建议 1.5–2 小时。和塔桥、南岸同天最顺；观景台需另购票。泰特不列颠在 Pimlico，若只去一家，优先现代馆。",
+          links: [
+            {
+              label: "泰特现代官网",
+              href: "https://www.tate.org.uk/visit/tate-modern",
+            },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/泰特现代艺术馆",
             },
           ],
         },
@@ -180,7 +290,58 @@ window.TRIP = {
             },
           ],
         },
+        {
+          name: "海德公园",
+          nameEn: "Hyde Park",
+          image: "images/hyde-park.jpg",
+          body: "伦敦最大的皇家公园之一，从大理石拱门铺到肯辛顿宫。蛇形湖可以租船，演讲角周末还在，沿湖一圈大约一小时，适合把博物馆走僵的腿松开。南边就是骑士桥。",
+          tips: "免费入园。和白金汉宫同天最顺：看完换岗往西走进去。黛安娜纪念喷泉在湖的西南岸。傍晚人少，适合慢慢走。",
+          links: [
+            {
+              label: "皇家公园官网",
+              href: "https://www.royalparks.org.uk/visit/parks/hyde-park",
+            },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/海德公园",
+            },
+          ],
+        },
+        {
+          name: "博罗市场",
+          nameEn: "Borough Market",
+          image: "images/borough-market.jpg",
+          body: "伦敦桥脚边的有顶市集，铁架屋顶下是芝士、面包和时令水果。和塔桥、泰特现代同在南岸一线，南华克大教堂就在旁边。中午最热闹。具体点什么，看当天文末的吃饭推荐。",
+          tips: "周三到周六最完整。从伦敦桥站出来即到。",
+          links: [
+            {
+              label: "Borough Market 官网",
+              href: "https://boroughmarket.org.uk/",
+            },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/博罗市场",
+            },
+          ],
+        },
       ],
+      eat: {
+        name: "博罗市场",
+        nameEn: "Borough Market",
+        image: "images/borough-market.jpg",
+        body: "伦敦桥脚边的有顶市集，摊位就是午餐：烤奶酪三明治、苏格兰蛋、新鲜面包和芝士。中午最热闹，买了可以站在高桌边吃，不必再另订餐厅。南华克大教堂就在隔壁。",
+        tips: "周三至周六摊位最全。从伦敦桥站出来即到。想少排队，避开下午 1 点。",
+        links: [
+          {
+            label: "Borough Market 官网",
+            href: "https://boroughmarket.org.uk/",
+          },
+          {
+            label: "中文维基",
+            href: "https://zh.wikipedia.org/wiki/博罗市场",
+          },
+        ],
+      },
     },
     {
       id: 2,
@@ -226,6 +387,20 @@ window.TRIP = {
           ],
         },
       ],
+      eat: {
+        name: "牛津有顶市场",
+        nameEn: "The Covered Market, Oxford",
+        image: "images/eat-oxford-market.jpg",
+        body: "牛津城中心里的有顶市场，摊位卖馅饼、咖啡、芝士和面包，比学院食堂好找。走完博德利和拉德克里夫镜头，进来买一份 pie 当晚饭刚刚好。",
+        tips: "大部分摊位白天营业，周日较早收。市场在 High Street 和 Cornmarket 之间，步行即到。",
+        links: [
+          {
+            label: "Covered Market",
+            href: "https://oxford-coveredmarket.co.uk/",
+          },
+          { label: "中文维基", href: "https://zh.wikipedia.org/wiki/牛津" },
+        ],
+      },
     },
     {
       id: 3,
@@ -268,6 +443,20 @@ window.TRIP = {
           ],
         },
       ],
+      eat: {
+        name: "乡村奶油茶",
+        nameEn: "Cotswolds cream tea",
+        image: "images/eat-cream-tea.jpg",
+        body: "科茨沃尔德的正经下午点是 cream tea：司康、凝脂奶油、果酱配红茶。拜伯里和水上伯顿的茶室都有，选一家有花园座位的坐下来，比赶下一座石桥更值。",
+        tips: "先奶油后果酱是康沃尔派，反过来是德文派，这里两种都有人点。四点后人少。",
+        links: [
+          { label: "Visit Cotswolds", href: "https://www.cotswolds.com/" },
+          {
+            label: "维基百科",
+            href: "https://en.wikipedia.org/wiki/Cream_tea",
+          },
+        ],
+      },
     },
     {
       id: 4,
@@ -307,6 +496,20 @@ window.TRIP = {
           ],
         },
       ],
+      eat: {
+        name: "Sally Lunn's",
+        nameEn: "Sally Lunn's Historic Eating House",
+        image: "images/eat-sally-lunn.jpg",
+        body: "巴斯最老的房子之一，卖当地特有的 Sally Lunn bun：比司康更大的甜面包，可以配咸的或甜的馅。看完罗马浴场沿 North Parade 走几分钟就到，是巴斯最对题的一顿。",
+        tips: "餐厅在楼上，地下有小博物馆。旺季排队，可先网上订。一份 bun 很饱，两人可以拆着点。",
+        links: [
+          { label: "Sally Lunn's 官网", href: "https://www.sallylunns.co.uk/" },
+          {
+            label: "维基百科",
+            href: "https://en.wikipedia.org/wiki/Sally_Lunn_bun",
+          },
+        ],
+      },
     },
     {
       id: 5,
@@ -352,6 +555,23 @@ window.TRIP = {
           ],
         },
       ],
+      eat: {
+        name: "咖喱英里",
+        nameEn: "Curry Mile, Rusholme",
+        image: "images/eat-curry-mile.jpg",
+        body: "曼彻斯特 Wilmslow Road 南段被叫作 Curry Mile，北印度、巴基斯坦餐厅一家挨一家。看完老特拉福德或市区，晚上来这里比再找英式烤肉轻松，也更曼城。",
+        tips: "餐厅很多，选人多、周转快的就好。停车不易，打车或公交更省事。",
+        links: [
+          {
+            label: "Visit Manchester",
+            href: "https://www.visitmanchester.com/",
+          },
+          {
+            label: "维基百科",
+            href: "https://en.wikipedia.org/wiki/Curry_Mile",
+          },
+        ],
+      },
     },
     {
       id: 6,
@@ -380,6 +600,23 @@ window.TRIP = {
           ],
         },
       ],
+      eat: {
+        name: "Cartmel 太妃布丁",
+        nameEn: "Sticky toffee pudding, Cartmel",
+        image: "images/eat-sticky-toffee.jpg",
+        body: "sticky toffee pudding 的名店在温德米尔南边的 Cartmel 村。Villages Shop 把热布丁配太妃酱和冰淇淋，是湖区最甜也最该吃的一口。顺路看一眼村庄和Priory。",
+        tips: "从鲍内斯开车约 25 分钟。也可以在湖区餐厅菜单上点同款。份量很大，两人份刚刚好。",
+        links: [
+          {
+            label: "Cartmel Village Shop",
+            href: "https://stickytoffeepudding.co.uk/",
+          },
+          {
+            label: "维基百科",
+            href: "https://en.wikipedia.org/wiki/Sticky_toffee_pudding",
+          },
+        ],
+      },
     },
     {
       id: 7,
@@ -408,6 +645,20 @@ window.TRIP = {
           ],
         },
       ],
+      eat: {
+        name: "安布赛德茶点",
+        nameEn: "Ambleside bakeries",
+        image: "images/ambleside.jpg",
+        body: "安布赛德镇上手做派和蛋糕的铺子很多，走完石桥和湖岸，买一份热派或苹果派当午餐最省事。不必专门订餐厅。",
+        tips: "主街停车紧张，把车停在镇口停车场再走进去。想坐下来，Zeffirellis 也在镇上。",
+        links: [
+          { label: "湖区官网", href: "https://www.lakedistrict.gov.uk/" },
+          {
+            label: "维基百科",
+            href: "https://en.wikipedia.org/wiki/Ambleside",
+          },
+        ],
+      },
     },
     {
       id: 8,
@@ -448,6 +699,20 @@ window.TRIP = {
           ],
         },
       ],
+      eat: {
+        name: "Bettys 茶室",
+        nameEn: "Bettys Café Tea Rooms, York",
+        image: "images/eat-bettys.jpg",
+        body: "约克最有仪式感的一顿是 Bettys：红茶、Fat Rascal 司康、精致三明治。就在斯通门附近，逛完大教堂和肉铺街过来排队也值得。",
+        tips: "不接受晚餐订位，午后排队常见。想少等，下午三点后或工作日上午去。也可以只买手信饼干带走。",
+        links: [
+          { label: "Bettys 官网", href: "https://www.bettys.co.uk/" },
+          {
+            label: "维基百科",
+            href: "https://en.wikipedia.org/wiki/Bettys_and_Taylors_of_Harrogate",
+          },
+        ],
+      },
     },
     {
       id: 9,
@@ -476,6 +741,20 @@ window.TRIP = {
           ],
         },
       ],
+      eat: {
+        name: "哈吉斯晚餐",
+        nameEn: "Haggis, neeps and tatties",
+        image: "images/eat-haggis.jpg",
+        body: "抵达爱丁堡的晚上，点一份 haggis, neeps and tatties：羊杂布丁配芜菁泥和土豆泥。老城里许多 pub 都有，皇家一英里两侧随便进一家人多的就行。",
+        tips: "第一次建议点小份。不吃内脏可以要 vegetarian haggis。配一杯苏格兰威士忌刚刚好。",
+        links: [
+          {
+            label: "VisitScotland 饮食",
+            href: "https://www.visitscotland.com/things-to-do/food-drink",
+          },
+          { label: "中文维基", href: "https://zh.wikipedia.org/wiki/哈吉斯" },
+        ],
+      },
     },
     {
       id: 10,
@@ -518,6 +797,23 @@ window.TRIP = {
           ],
         },
       ],
+      eat: {
+        name: "皇家一英里 pub",
+        nameEn: "Old Town pubs, Edinburgh",
+        image: "images/royal-mile.jpg",
+        body: "走完城堡和皇家一英里，晚饭就近在老城 pub：鱼薯、肉派或再来一份哈吉斯。不必专程去新城区赶时髦，这一晚就该吃得热、近、早睡。",
+        tips: "八月艺术节期间座位难求，傍晚早去。想喝威士忌，酒保问喜欢烟熏还是蜂蜜香就好。",
+        links: [
+          {
+            label: "VisitScotland 爱丁堡",
+            href: "https://www.visitscotland.com/places-to-go/edinburgh",
+          },
+          {
+            label: "中文维基",
+            href: "https://zh.wikipedia.org/wiki/皇家一英里",
+          },
+        ],
+      },
     },
     {
       id: 11,
@@ -574,6 +870,20 @@ window.TRIP = {
           ],
         },
       ],
+      eat: {
+        name: "威廉堡海鲜",
+        nameEn: "Fort William seafood",
+        image: "images/loch-lomond.jpg",
+        body: "开完格伦科，晚饭吃湖鲜或高地 venison 最顶饱。威廉堡临 Loch Linnhe，许多餐厅正对水面，点一份渔派或扇贝，第二天再上岛。",
+        tips: "Crannog 等临水餐厅旺季建议订位。酒店餐也可以，当天已经开了足够多的路。",
+        links: [
+          {
+            label: "Visit Fort William",
+            href: "https://www.visitfortwilliam.co.uk/",
+          },
+          { label: "中文维基", href: "https://zh.wikipedia.org/wiki/威廉堡" },
+        ],
+      },
     },
     {
       id: 12,
@@ -619,6 +929,20 @@ window.TRIP = {
           ],
         },
       ],
+      eat: {
+        name: "波特里海鲜",
+        nameEn: "Portree Harbour, Isle of Skye",
+        image: "images/eat-portree.jpg",
+        body: "上岛后住波特里，码头边就是扇贝、鱼汤和鱼薯。看完艾琳多娜赶到镇上，晚饭不用复杂，对着彩房子港口吃一份海鲜就对了。",
+        tips: "Harbour View 等小店座位少，早到或订位。天气差就进室内 pub，点 fish supper。",
+        links: [
+          {
+            label: "Visit Skye",
+            href: "https://www.visitscotland.com/places-to-go/isle-of-skye",
+          },
+          { label: "维基百科", href: "https://en.wikipedia.org/wiki/Portree" },
+        ],
+      },
     },
     {
       id: 13,
@@ -664,6 +988,20 @@ window.TRIP = {
           ],
         },
       ],
+      eat: {
+        name: "卡尔博斯特小酒馆",
+        nameEn: "The Old Inn, Carbost",
+        image: "images/eat-talisker.jpg",
+        body: "仙女池下来就是卡尔博斯特村，Talisker 酒厂对面的 The Old Inn 适合把湿靴子烤干：热汤、派和一杯岛上麦芽威士忌。环岛当天不必再赶回波特里找饭。",
+        tips: "酒厂参观要预约。Inn 的厨房有营业时间，太晚只剩酒吧。开车的人点无酒精即可。",
+        links: [
+          { label: "The Old Inn", href: "https://theoldinnskye.co.uk/" },
+          {
+            label: "Talisker 酒厂",
+            href: "https://www.malts.com/en-gb/distilleries/talisker",
+          },
+        ],
+      },
     },
     {
       id: 14,
@@ -689,6 +1027,20 @@ window.TRIP = {
           ],
         },
       ],
+      eat: {
+        name: "因弗内斯河畔晚餐",
+        nameEn: "Riverside dining, Inverness",
+        image: "images/eat-inverness.jpg",
+        body: "尼斯湖看完进城，内斯河两岸有牛排和高地牛肉餐厅。长途驾驶后要一顿热的、坐得住的晚饭，次日再南下格拉斯哥。",
+        tips: "Rocpool 等河畔店建议订位。酒店区走路可到。威士忌吧留到饭后。",
+        links: [
+          {
+            label: "Visit Inverness",
+            href: "https://www.visitinvernesslochness.com/",
+          },
+          { label: "中文维基", href: "https://zh.wikipedia.org/wiki/因弗内斯" },
+        ],
+      },
     },
     {
       id: 15,
@@ -717,6 +1069,20 @@ window.TRIP = {
           ],
         },
       ],
+      eat: {
+        name: "阿什顿巷",
+        nameEn: "Ashton Lane, Glasgow",
+        image: "images/eat-ashton-lane.jpg",
+        body: "格拉斯哥西区的 Ashton Lane 是鹅卵石小巷，咖啡馆、意大利菜和 Ubiquitous Chip 都在附近。比爱丁堡更生活化，南返这一晚适合吃得放松。",
+        tips: "从开尔文格罗夫博物馆走过去不远。周末晚上巷子里人多，想安静就早一点去。",
+        links: [
+          { label: "Visit Glasgow", href: "https://www.visitglasgow.com/" },
+          {
+            label: "维基百科",
+            href: "https://en.wikipedia.org/wiki/Ashton_Lane",
+          },
+        ],
+      },
     },
     {
       id: 16,
@@ -742,6 +1108,23 @@ window.TRIP = {
           ],
         },
       ],
+      eat: {
+        name: "Bakewell 布丁店",
+        nameEn: "The Old Original Bakewell Pudding Shop",
+        image: "images/eat-bakewell.jpg",
+        body: "查茨沃斯附近的 Bakewell 小镇，要吃当地的 Bakewell pudding（杏仁蛋糊配果酱，不是超市那块 tart）。Old Original Pudding Shop 最直截了当，热的配奶油。",
+        tips: "pudding 和 tart 不是同一种。店里也可以买走当路餐。小镇停车用公共停车场。",
+        links: [
+          {
+            label: "Pudding Shop",
+            href: "https://www.bakewellpuddingshop.co.uk/",
+          },
+          {
+            label: "维基百科",
+            href: "https://en.wikipedia.org/wiki/Bakewell_pudding",
+          },
+        ],
+      },
     },
     {
       id: 17,
@@ -785,6 +1168,23 @@ window.TRIP = {
           ],
         },
       ],
+      eat: {
+        name: "Grantchester 果园茶室",
+        nameEn: "The Orchard Tea Garden, Grantchester",
+        image: "images/eat-grantchester.jpg",
+        body: "剑桥南边的 Grantchester 果园茶室，躺椅、苹果树和蛋糕，是撑篙之外最有「再别康桥」气氛的地方。下午茶配司康，不必赶回学院食堂排队。",
+        tips: "从国王学院骑车或走路约 40 分钟，也可坐公交。季节性营业，出发前看官网。想省事，银街附近的茶室也可以。",
+        links: [
+          {
+            label: "The Orchard",
+            href: "https://www.theorchardteagarden.co.uk/",
+          },
+          {
+            label: "维基百科",
+            href: "https://en.wikipedia.org/wiki/The_Orchard,_Grantchester",
+          },
+        ],
+      },
     },
     {
       id: 18,
@@ -830,6 +1230,20 @@ window.TRIP = {
           ],
         },
       ],
+      eat: {
+        name: "布莱顿码头鱼薯",
+        nameEn: "Fish and chips on Brighton Pier",
+        image: "images/eat-brighton-pier.jpg",
+        body: "看完穹顶宫到卵石滩，正餐就是海边鱼薯。码头上和海滨路上都有，配一份豌豆泥 mushy peas。七姐妹留到饭后或次日上午，别吃太撑再爬崖。",
+        tips: "码头风大，可以买了回岸上坐。想吃海鲜再走几步到 The Lanes。",
+        links: [
+          { label: "Brighton Pier", href: "https://www.brightonpier.co.uk/" },
+          {
+            label: "维基百科",
+            href: "https://en.wikipedia.org/wiki/Fish_and_chips",
+          },
+        ],
+      },
     },
     {
       id: 19,
@@ -858,6 +1272,17 @@ window.TRIP = {
           ],
         },
       ],
+      eat: {
+        name: "坎特伯雷市集食堂",
+        nameEn: "The Goods Shed, Canterbury",
+        image: "images/eat-canterbury.jpg",
+        body: "大教堂看完，火车货棚改成的 The Goods Shed 卖农场市集和热餐，比城里游客餐厅实在。吃完再开回伦敦，这一顿把南返收住。",
+        tips: "在车站附近，还车前过来最顺。市集日更热闹。若只想喝杯茶，大教堂茶室也够。",
+        links: [
+          { label: "The Goods Shed", href: "https://www.thegoodsshed.co.uk/" },
+          { label: "中文维基", href: "https://zh.wikipedia.org/wiki/坎特伯雷" },
+        ],
+      },
     },
     {
       id: 20,
@@ -872,7 +1297,7 @@ window.TRIP = {
           name: "伦敦，收尾",
           nameEn: "London · Farewell",
           image: "images/finale.jpg",
-          body: "用一天把没走进去的馆、没买到的茶、没再看一眼的河补上。科芬园、牛津街或博罗市场都适合轻装走。不必再排新的景点——这二十天已经从大本钟走到天空岛，又沿着白崖回到伦敦。",
+          body: "用一天把没走进去的馆、没买到的茶、没再看一眼的河补上。若第一天没去泰特现代，这天最合适。科芬园、牛津街或博罗市场都适合轻装走。不必再排新的景点——这二十天已经从大本钟走到天空岛，又沿着白崖回到伦敦。",
           tips: "按航班倒推：希思罗建议留 3.5–4 小时，盖特威克约 3 小时。还车先于一切。若晚上飞机，下午可以只坐在泰晤士河边。",
           links: [
             { label: "Visit London", href: "https://www.visitlondon.com/" },
@@ -880,6 +1305,17 @@ window.TRIP = {
           ],
         },
       ],
+      eat: {
+        name: "科芬园",
+        nameEn: "Covent Garden",
+        image: "images/eat-covent-garden.jpg",
+        body: "送机前不必再赶馆，科芬园有市集、街头表演和各式餐厅。点一顿轻松的，买茶和饼干当手信。第一天若没去成博罗市场，这里也可以解决午饭。",
+        tips: "按航班倒推用餐时间。行李寄存在酒店再过来。想吃咖喱，附近 Dishoom 常排队。",
+        links: [
+          { label: "Covent Garden", href: "https://www.coventgarden.london/" },
+          { label: "中文维基", href: "https://zh.wikipedia.org/wiki/科芬园" },
+        ],
+      },
     },
   ],
 };

@@ -46,7 +46,7 @@ window.TripMap = (function () {
       scrollWheelZoom: false,
       maxBounds: bounds.pad(0.04),
       maxBoundsViscosity: 1,
-      minZoom: 6,
+      minZoom: 5,
       maxZoom: 12,
       worldCopyJump: false,
     });
@@ -78,16 +78,38 @@ window.TripMap = (function () {
     mainLayer.addTo(map);
 
     window.TRIP.overnights.forEach((s) => {
+      const day = Number(String(s.days).replace("D", "").split(/[·–-]/)[0]);
+      const tripDay = window.TRIP.days[day - 1];
+      const img =
+        (tripDay && tripDay.attractions.find((a) => a.image)?.image) ||
+        "images/cover.jpg";
+      const eatName = tripDay && tripDay.eat && tripDay.eat.name;
       const icon = L.divIcon({
-        className: "",
-        html: `<div class="pin">${s.n}</div>`,
-        iconSize: [24, 24],
-        iconAnchor: [12, 12],
+        className: "map-stop-icon",
+        html: `<button class="map-stop" type="button" data-day="${day}">
+            <img src="${img}" alt="">
+            <span class="pin">${s.n}</span>
+            <span class="map-stop-card">
+              <strong>${s.name}</strong>
+              <em>${s.days}</em>
+              ${eatName ? `<span>${eatName}</span>` : ""}
+            </span>
+          </button>`,
+        iconSize: [58, 44],
+        iconAnchor: [29, 44],
       });
-      L.marker([s.lat, s.lon], { icon, zIndexOffset: 400 })
-        .on("click", () => {
-          const day = Number(s.days.replace("D", "").split(/[·–-]/)[0]);
-          if (Number.isFinite(day)) window.openDay(day);
+      L.marker([s.lat, s.lon], {
+        icon,
+        zIndexOffset: 400,
+      })
+        .on("click", (e) => {
+          if (!Number.isFinite(day)) return;
+          const src =
+            e.originalEvent && e.originalEvent.target
+              ? e.originalEvent.target.closest(".map-stop")
+              : null;
+          if (window.openDayFromMap) window.openDayFromMap(day, src);
+          else window.openDay(day);
         })
         .addTo(map);
     });
@@ -98,14 +120,22 @@ window.TripMap = (function () {
         iconSize: [10, 10],
         iconAnchor: [5, 5],
       });
-      L.marker([s.lat, s.lon], { icon }).bindPopup(s.name).addTo(map);
+      const marker = L.marker([s.lat, s.lon], { icon });
+      if (Number.isFinite(s.day)) {
+        marker.on("click", () => {
+          if (window.openDayFromMap) window.openDayFromMap(s.day);
+          else window.openDay(s.day);
+        });
+      } else {
+        marker.bindPopup(s.name);
+      }
+      marker.addTo(map);
     });
 
     const routeBounds = L.featureGroup(mainLayer.getLayers()).getBounds();
     map.invalidateSize();
-    const lockZ = map.getBoundsZoom(bounds, true);
-    if (Number.isFinite(lockZ)) map.setMinZoom(lockZ);
-    map.fitBounds(routeBounds, { padding: [16, 16] });
+    map.setView(routeBounds.getCenter(), 7);
+    map.setMinZoom(6);
     map.on("drag", () => {
       map.panInsideBounds(bounds, { animate: false });
     });
@@ -140,9 +170,10 @@ window.TripMap = (function () {
       const isSpur = Boolean(layer.options.dashArray);
       layer.setStyle(isSpur ? spurStyle : mainStyle);
     });
-    map.fitBounds(L.featureGroup(mainLayer.getLayers()).getBounds(), {
-      padding: [28, 28],
-    });
+    map.setView(
+      L.featureGroup(mainLayer.getLayers()).getBounds().getCenter(),
+      7,
+    );
   }
 
   function stayForDay(id) {

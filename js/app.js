@@ -62,6 +62,7 @@
     const extra = a.extraImage ? photoHtml(a.extraImage, a.name) : "";
     const quote = a.quote ? `<p class="quote">${a.quote}</p>` : "";
     const tips = a.tips ? `<p class="tips">${a.tips}</p>` : "";
+    const kicker = a.role === "eat" ? `<p class="eat-kicker">吃饭推荐</p>` : "";
     const links = (a.links || [])
       .map(
         (l) =>
@@ -69,9 +70,11 @@
       )
       .join("");
     const linkRow = links ? `<div class="ext-links">${links}</div>` : "";
-    return `<article class="attraction">
+    const cls = a.role === "eat" ? "attraction eat-article" : "attraction";
+    return `<article class="${cls}">
       ${photo}${extra}
       <div class="attraction-copy">
+        ${kicker}
         <p class="en">${a.nameEn || ""}</p>
         <h3>${a.name}</h3>
         ${quote}
@@ -108,6 +111,11 @@
       </div>`;
   }
 
+  function eatHtml(day) {
+    if (!day.eat) return "";
+    return attractionHtml({ ...day.eat, role: "eat" });
+  }
+
   function renderPanel(day) {
     if (window.TripMap.destroyLocator) window.TripMap.destroyLocator();
     panelBody.innerHTML = `
@@ -121,6 +129,7 @@
       <p class="day-kicker"><strong>D${day.id}</strong> · 住宿 ${day.stay} · 里程 ${day.distance} · 行车 ${day.drive}</p>
       ${locatorHtml(day)}
       ${day.attractions.map(attractionHtml).join("")}
+      ${eatHtml(day)}
     `;
     panel.classList.add("open");
     document.body.style.overflow = "hidden";
@@ -137,6 +146,9 @@
         routes,
       );
     }
+    panelBody.classList.remove("enter");
+    void panelBody.offsetWidth;
+    panelBody.classList.add("enter");
   }
 
   function openDay(id) {
@@ -169,7 +181,43 @@
     window.open(url, "_blank");
   }
 
+  function openDayFromMap(id, sourceEl) {
+    const node =
+      sourceEl && sourceEl.closest
+        ? sourceEl.closest(".map-stop") || sourceEl
+        : sourceEl;
+    if (node && node.classList) node.classList.add("is-launch");
+    const thumb = node && node.querySelector ? node.querySelector("img") : null;
+    if (!thumb) {
+      openDay(id);
+      return;
+    }
+    const rect = thumb.getBoundingClientRect();
+    const ghost = document.createElement("img");
+    ghost.className = "fly-ghost";
+    ghost.src = thumb.currentSrc || thumb.src;
+    ghost.alt = "";
+    ghost.style.left = `${rect.left}px`;
+    ghost.style.top = `${rect.top}px`;
+    ghost.style.width = `${rect.width}px`;
+    ghost.style.height = `${rect.height}px`;
+    document.body.appendChild(ghost);
+    const destLeft = Math.round(window.innerWidth * 0.52);
+    requestAnimationFrame(() => {
+      ghost.style.left = `${destLeft}px`;
+      ghost.style.top = "10vh";
+      ghost.style.width = "280px";
+      ghost.style.height = "180px";
+      ghost.style.opacity = "0.2";
+    });
+    window.setTimeout(() => {
+      ghost.remove();
+      openDay(id);
+    }, 380);
+  }
+
   window.openDay = openDay;
+  window.openDayFromMap = openDayFromMap;
 
   document.getElementById("btn-all").addEventListener("click", closePanel);
   document.getElementById("btn-google").addEventListener("click", openGoogle);

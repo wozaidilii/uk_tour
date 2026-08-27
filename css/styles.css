@@ -151,7 +151,7 @@ button {
 .map-wrap {
   display: grid;
   grid-template-columns: 280px 1fr;
-  min-height: 78vh;
+  min-height: 82vh;
   border-bottom: 1px solid var(--rule);
   background: var(--paper-2);
 }
@@ -193,10 +193,8 @@ button {
   color: var(--paper);
 }
 #map {
-  min-height: 78vh;
+  min-height: 82vh;
   width: 100%;
-  max-width: 860px;
-  justify-self: center;
 }
 .leaflet-container {
   background: #d5ddd0;
@@ -215,11 +213,114 @@ button {
   align-items: center;
   justify-content: center;
 }
-.pin.dot {
-  width: 10px;
-  height: 10px;
+.leaflet-div-icon.map-stop-icon,
+.leaflet-marker-icon.map-stop-icon {
+  background: transparent;
+  border: 0;
+  overflow: visible !important;
+}
+.map-stop {
+  position: relative;
+  display: block;
+  width: 58px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  filter: drop-shadow(0 3px 8px rgba(18, 14, 12, 0.35));
+}
+.map-stop img {
+  width: 58px;
+  height: 44px;
+  object-fit: cover;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  background: var(--paper-2);
+}
+.map-stop .pin {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  width: 20px;
+  height: 20px;
+  font-size: 9px;
+}
+.map-stop-card {
+  position: absolute;
+  left: 64px;
+  top: 50%;
+  transform: translateY(-50%) scale(0.96);
+  min-width: 108px;
+  padding: 7px 10px;
   background: var(--white);
-  border-color: var(--map-blue);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+  box-shadow: 0 8px 20px rgba(18, 14, 12, 0.12);
+}
+.map-stop-card strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 520;
+}
+.map-stop-card em {
+  display: block;
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.map-stop-card span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--rust);
+}
+.map-stop:hover img,
+.map-stop:focus-visible img {
+  transform: scale(1.06);
+}
+.map-stop:hover .map-stop-card,
+.map-stop:focus-visible .map-stop-card,
+.leaflet-marker-icon:hover .map-stop-card {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+.map-stop.is-launch img {
+  animation: stop-pop 0.4s ease;
+}
+@keyframes stop-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.fly-ghost {
+  position: fixed;
+  z-index: 80;
+  object-fit: cover;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  box-shadow: 0 16px 40px rgba(18, 14, 12, 0.28);
+  pointer-events: none;
+  transition:
+    left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease;
 }
 
 .chapter {
@@ -334,6 +435,19 @@ button {
   overflow: auto;
   display: flex;
   flex-direction: column;
+}
+.panel-body.enter {
+  animation: panel-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes panel-enter {
+  from {
+    opacity: 0.35;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 .panel-toolbar {
   position: sticky;
@@ -488,6 +602,20 @@ button {
   color: var(--muted);
 }
 
+.eat-kicker {
+  margin: 0 0 8px;
+  letter-spacing: 0.16em;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+.eat-article {
+  background: var(--paper-2);
+}
+.eat-article .attraction-photo-wrap {
+  background: #241c16;
+}
+
 .site-footer {
   padding: 36px 8vw 48px;
   border-top: 1px solid var(--rule);
@@ -513,7 +641,7 @@ button {
     border-bottom: 1px solid var(--rule);
   }
   #map {
-    min-height: 56vh;
+    min-height: 62vh;
   }
   .day-row {
     grid-template-columns: 64px 1fr;
