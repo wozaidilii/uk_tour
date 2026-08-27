@@ -2,7 +2,13 @@ window.TripMap = (function () {
   let map,
     mainLayer,
     dayLayer,
+    locatorMap,
     selected = "all";
+
+  // Great Britain box: east of Ireland’s west coast, west of the Low Countries,
+  // north of the Channel. A rectangle cannot exclude Ireland (same longitude as Skye).
+  const UK_SW = [50.15, -6.85];
+  const UK_NE = [58.4, 1.55];
 
   const mainStyle = {
     color: "#1f5fbf",
@@ -29,8 +35,21 @@ window.TripMap = (function () {
     dashArray: null,
   };
 
+  function ukBounds() {
+    return L.latLngBounds(UK_SW, UK_NE);
+  }
+
   async function init(el, routes) {
-    map = L.map(el, { zoomControl: true, scrollWheelZoom: false });
+    const bounds = ukBounds();
+    map = L.map(el, {
+      zoomControl: true,
+      scrollWheelZoom: false,
+      maxBounds: bounds.pad(0.04),
+      maxBoundsViscosity: 1,
+      minZoom: 6,
+      maxZoom: 12,
+      worldCopyJump: false,
+    });
     const streets = L.tileLayer(
       "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
       {
@@ -66,7 +85,6 @@ window.TripMap = (function () {
         iconAnchor: [12, 12],
       });
       L.marker([s.lat, s.lon], { icon, zIndexOffset: 400 })
-        .bindPopup(`<strong>${s.name}</strong><br>${s.days} 住宿`)
         .on("click", () => {
           const day = Number(s.days.replace("D", "").split(/[·–-]/)[0]);
           if (Number.isFinite(day)) window.openDay(day);
@@ -83,11 +101,16 @@ window.TripMap = (function () {
       L.marker([s.lat, s.lon], { icon }).bindPopup(s.name).addTo(map);
     });
 
-    map.fitBounds(L.featureGroup(mainLayer.getLayers()).getBounds(), {
-      padding: [28, 28],
+    const routeBounds = L.featureGroup(mainLayer.getLayers()).getBounds();
+    map.invalidateSize();
+    const lockZ = map.getBoundsZoom(bounds, true);
+    if (Number.isFinite(lockZ)) map.setMinZoom(lockZ);
+    map.fitBounds(routeBounds, { padding: [16, 16] });
+    map.on("drag", () => {
+      map.panInsideBounds(bounds, { animate: false });
     });
     map.on("click", () => map.scrollWheelZoom.enable());
-    return { selectDay, showAll };
+    return { selectDay, showAll, renderLocator, destroyLocator };
   }
 
   function clearDay() {
@@ -107,11 +130,6 @@ window.TripMap = (function () {
     const pts = routes.days[String(id)];
     if (pts && pts.length) {
       dayLayer = L.polyline(pts, dayStyle).addTo(map);
-      map.fitBounds(dayLayer.getBounds(), { padding: [40, 40], maxZoom: 11 });
-    } else {
-      const stay = window.TRIP.days[id - 1].stay;
-      const o = window.TRIP.overnights.find((x) => x.name === stay);
-      if (o) map.setView([o.lat, o.lon], 12);
     }
   }
 
@@ -127,5 +145,66 @@ window.TripMap = (function () {
     });
   }
 
-  return { init, selectDay, showAll };
+  function stayForDay(id) {
+    const day = window.TRIP.days[id - 1];
+    if (!day) return null;
+    return window.TRIP.overnights.find((x) => x.name === day.stay) || null;
+  }
+
+  function destroyLocator() {
+    if (locatorMap) {
+      locatorMap.remove();
+      locatorMap = null;
+    }
+  }
+
+  function renderLocator(el, id, routes) {
+    destroyLocator();
+    if (!el) return;
+    const pts = routes && routes.days[String(id)];
+    const stay = stayForDay(id);
+    locatorMap = L.map(el, {
+      zoomControl: false,
+      attributionControl: false,
+      dragging: false,
+      scrollWheelZoom: false,
+      doubleClickZoom: false,
+      boxZoom: false,
+      keyboard: false,
+    });
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 16,
+    }).addTo(locatorMap);
+
+    if (pts && pts.length) {
+      L.polyline(pts, dayStyle).addTo(locatorMap);
+      locatorMap.fitBounds(L.latLngBounds(pts), {
+        padding: [18, 18],
+        maxZoom: 10,
+      });
+    } else if (stay) {
+      locatorMap.setView([stay.lat, stay.lon], 9);
+    } else {
+      locatorMap.fitBounds(ukBounds());
+    }
+
+    if (stay) {
+      L.circleMarker([stay.lat, stay.lon], {
+        radius: 7,
+        color: "#fff",
+        weight: 2,
+        fillColor: "#9a3d2c",
+        fillOpacity: 1,
+      }).addTo(locatorMap);
+    }
+
+    requestAnimationFrame(() => {
+      if (locatorMap) locatorMap.invalidateSize();
+      setTimeout(() => {
+        if (locatorMap) locatorMap.invalidateSize();
+      }, 80);
+    });
+  }
+
+  return { init, selectDay, showAll, renderLocator, destroyLocator };
 })();

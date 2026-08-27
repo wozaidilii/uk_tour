@@ -52,14 +52,23 @@
     daysEl.appendChild(frag);
   }
 
+  function photoHtml(src, alt) {
+    if (!src) return "";
+    return `<div class="attraction-photo-wrap"><img class="attraction-photo" src="${src}" alt="${alt}"></div>`;
+  }
+
   function attractionHtml(a) {
-    const photo = a.image
-      ? `<img class="attraction-photo" src="${a.image}" alt="${a.name}">`
-      : "";
-    const extra = a.extraImage
-      ? `<img class="attraction-photo" src="${a.extraImage}" alt="">`
-      : "";
+    const photo = photoHtml(a.image, a.name);
+    const extra = a.extraImage ? photoHtml(a.extraImage, a.name) : "";
     const quote = a.quote ? `<p class="quote">${a.quote}</p>` : "";
+    const tips = a.tips ? `<p class="tips">${a.tips}</p>` : "";
+    const links = (a.links || [])
+      .map(
+        (l) =>
+          `<a class="ext-link" href="${l.href}" target="_blank" rel="noopener noreferrer">${l.label}</a>`,
+      )
+      .join("");
+    const linkRow = links ? `<div class="ext-links">${links}</div>` : "";
     return `<article class="attraction">
       ${photo}${extra}
       <div class="attraction-copy">
@@ -67,11 +76,40 @@
         <h3>${a.name}</h3>
         ${quote}
         <p>${a.body}</p>
+        ${tips}
+        ${linkRow}
       </div>
     </article>`;
   }
 
+  function stayPoint(day) {
+    return window.TRIP.overnights.find((x) => x.name === day.stay) || null;
+  }
+
+  function formatCoord(lat, lon) {
+    const ns = lat >= 0 ? "N" : "S";
+    const ew = lon >= 0 ? "E" : "W";
+    return `${Math.abs(lat).toFixed(2)}°${ns} · ${Math.abs(lon).toFixed(2)}°${ew}`;
+  }
+
+  function locatorHtml(day) {
+    const ch = chapterFor(day);
+    const stay = stayPoint(day);
+    const coord = stay ? formatCoord(stay.lat, stay.lon) : "";
+    return `
+      <div class="day-locator">
+        <div class="day-locator-map" id="day-locator-map" role="img" aria-label="${day.stay}位置"></div>
+        <div class="day-locator-meta">
+          <p class="loc-region">${ch ? ch.title : ""}</p>
+          <p class="loc-place">${day.stay}</p>
+          <p class="loc-route">${day.title}</p>
+          ${coord ? `<p class="loc-coord">${coord}</p>` : ""}
+        </div>
+      </div>`;
+  }
+
   function renderPanel(day) {
+    if (window.TripMap.destroyLocator) window.TripMap.destroyLocator();
     panelBody.innerHTML = `
       <div class="panel-toolbar">
         <button class="ghost" type="button" data-close>关闭</button>
@@ -81,6 +119,7 @@
         </div>
       </div>
       <p class="day-kicker"><strong>D${day.id}</strong> · 住宿 ${day.stay} · 里程 ${day.distance} · 行车 ${day.drive}</p>
+      ${locatorHtml(day)}
       ${day.attractions.map(attractionHtml).join("")}
     `;
     panel.classList.add("open");
@@ -89,6 +128,15 @@
     document.querySelectorAll(".day-row").forEach((el) => {
       el.classList.toggle("on", Number(el.dataset.id) === day.id);
     });
+    const row = document.querySelector(`.day-row[data-id="${day.id}"]`);
+    if (row) row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (routes && window.TripMap.renderLocator) {
+      window.TripMap.renderLocator(
+        document.getElementById("day-locator-map"),
+        day.id,
+        routes,
+      );
+    }
   }
 
   function openDay(id) {
@@ -101,6 +149,7 @@
   }
 
   function closePanel() {
+    if (window.TripMap.destroyLocator) window.TripMap.destroyLocator();
     panel.classList.remove("open");
     document.body.style.overflow = "";
     document

@@ -1,5 +1,5 @@
 window.TRIP = {
-  title: "英伦苏格兰全景大环游",
+  title: "英伦苏格兰",
   subtitle: "20 天纵览英格兰与苏格兰精华",
   stats: [
     { value: "20 天", label: "行程" },
@@ -128,26 +128,57 @@ window.TRIP = {
           name: "大本钟",
           nameEn: "Big Ben & Houses of Parliament",
           image: "images/big-ben.jpg",
-          body: "威斯敏斯特宫钟楼，官方名为伊丽莎白塔，哥特复兴式建筑，1859 年建成，是伦敦最具代表性的地标。钟楼内的大钟「大本钟」整点报时的钟声闻名世界，泰晤士河畔的议会大厦剪影也是伦敦最经典的城市画面之一，无论白天还是夜晚灯光亮起后都极具观赏性。",
+          body: "威斯敏斯特宫钟楼现称伊丽莎白塔，哥特复兴式，1859 年落成。人们口头说的「大本钟」其实是塔内那口整点报时的大钟。议会大厦与塔楼贴着泰晤士河，白天看石材与尖塔，夜里看倒影，都是伦敦最稳的一张明信片。西敏寺就在马路对面，若体力还够，可以顺路进去。",
+          tips: "建议停留 30–45 分钟拍照即可。塔内参观需提前在议会官网预约，名额很少；多数行程只在桥上或议会广场外拍。",
+          links: [
+            {
+              label: "议会参观预约",
+              href: "https://www.parliament.uk/visiting/",
+            },
+            { label: "中文维基", href: "https://zh.wikipedia.org/wiki/大本钟" },
+          ],
         },
         {
           name: "塔桥",
           nameEn: "Tower Bridge",
           image: "images/tower-bridge.jpg",
-          body: "横跨泰晤士河的开合式桥梁，1894 年建成，融合哥特复兴风格的塔楼与维多利亚时期的工程技术，是伦敦最上镜的桥梁之一。桥体中央设有高空玻璃步道，可俯瞰桥下往来船只与河景，桥身开合时更是壮观的一景。",
+          body: "1894 年完工的开合桥，不是伦敦桥。南北两座哥特式塔楼之间是高空廊道，桥面升起给高桅船让路时最热闹。伦敦塔就在北岸几分钟路程，想看王冠珠宝可以排在同一段。",
+          tips: "玻璃步道与引擎室要买塔桥展览票。桥面开合时间可在官网查询；从南岸（伦敦塔桥公园或 Potters Fields）拍全景最完整。",
+          links: [
+            { label: "塔桥官网", href: "https://www.towerbridge.org.uk/" },
+            { label: "中文维基", href: "https://zh.wikipedia.org/wiki/塔桥" },
+          ],
         },
         {
           name: "大英博物馆",
           nameEn: "British Museum · Tate",
           image: "images/british-museum.jpg",
-          body: "大英博物馆是世界四大博物馆之一，馆藏跨越两百万年人类历史，罗塞塔石碑与埃及木乃伊展厅尤为著名。若还有余力，可顺路泰特现代（河畔发电站改造的当代艺术馆）或泰特不列颠（英国本土艺术，透纳作品最集中）。",
+          body: "馆藏覆盖两百万年人类史，罗塞塔石碑、帕台农雕塑、埃及木乃伊是最挤的三厅。大中庭的玻璃顶本身也值得抬头看。若还想换口味：泰特现代在河对岸发电厂里，泰特不列颠则是透纳作品最集中的地方。",
+          tips: "免费入场，热门特展另收费。建议预留 2–3 小时，只抓埃及厅 + 希腊厅 + 启蒙厅，不要试图走完。周末上午开门后立刻进，比下午轻松。",
+          links: [
+            { label: "大英博物馆官网", href: "https://www.britishmuseum.org/" },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/大英博物馆",
+            },
+          ],
         },
         {
           name: "白金汉宫",
           nameEn: "Buckingham Palace",
           image: "images/buckingham-1.jpg",
-          extraImage: "images/buckingham-2.jpg",
-          body: "英国王室官邸，始建于 18 世纪，是君主处理国事与举行国家庆典的场所。宫殿前隔日上午举行的卫兵换岗仪式是游客必看的皇家仪典，夏季特定时段宫内还会开放部分王室藏品供公众参观。",
+          body: "英国君主在伦敦的主要官邸。铁栅栏外的林荫大道适合远远看宫殿正面；真正的看点往往是隔日上午的卫兵换岗。夏季部分房间对公众开放，展出王室收藏。",
+          tips: "换岗约 10:45 开始，建议 10:00 前到绿园一侧占位。宫内参观只在夏季特定时段，务必在皇家收藏信托官网订票。",
+          links: [
+            {
+              label: "白金汉宫参观",
+              href: "https://www.rct.uk/visit/buckingham-palace",
+            },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/白金汉宫",
+            },
+          ],
         },
       ],
     },
@@ -164,13 +195,35 @@ window.TRIP = {
           name: "温莎城堡",
           nameEn: "Windsor Castle",
           image: "images/windsor.jpg",
-          body: "世界上持续有人居住时间最长的城堡，始建于 11 世纪，是英国王室的周末行宫之一。城堡内的圣乔治礼拜堂是多位王室成员的安息之地，气势恢宏的国事厅与庭院同样值得细细游览，卫兵换岗仪式也十分精彩。",
+          body: "诺曼底征服后始建，是世界上仍有人居住、使用时间最长的城堡，也是王室周末行宫。圣乔治礼拜堂是多位君主下葬处，国事厅里能看到礼仪用的房间与收藏。城堡外的伊顿公学隔河相望。",
+          tips: "建议预留 2–2.5 小时。国家典礼日可能关闭，出发前查官网。从伦敦走 M4，停车用官方停车场；换岗通常在上午。",
+          links: [
+            {
+              label: "温莎城堡官网",
+              href: "https://www.rct.uk/visit/windsor-castle",
+            },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/温莎城堡",
+            },
+          ],
         },
         {
           name: "牛津大学与博德利图书馆",
           nameEn: "Bodleian Library, Oxford",
           image: "images/oxford.jpg",
-          body: "英语世界最古老的大学城，牛津大学由三十余所学院组成。博德利图书馆是欧洲历史最悠久的图书馆之一，馆藏珍贵手稿浩如烟海，也是电影《哈利波特》的取景地。叹息桥与基督堂学院的哥特式大礼堂同样是校园内的经典打卡点。",
+          body: "牛津不是一栋楼，而是三十多所学院拼成的城市。博德利是仍在运作的古老图书馆，《哈利波特》霍格沃茨图书馆与医院的取景地。基督堂学院大礼堂、叹息桥、拉德克里夫镜头（Radcliffe Camera）是最常被拍的三点。",
+          tips: "学院内庭许多要买票或跟导览。博德利导览建议提前网上订。傍晚沿着伊希斯河或大学公园走，比正午人少。住宿就住城里，方便第二天早出发去科茨沃尔德。",
+          links: [
+            {
+              label: "博德利参观",
+              href: "https://visit.bodleian.ox.ac.uk/",
+            },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/牛津大学",
+            },
+          ],
         },
       ],
     },
@@ -187,13 +240,32 @@ window.TRIP = {
           name: "拜伯里 · 阿灵顿排屋",
           nameEn: "Bibury (Arlington Row)",
           image: "images/bibury.jpg",
-          body: "英国艺术家、作家威廉·莫里斯曾称拜伯里为「英格兰最美的村庄」。阿灵顿排屋是一排建于 17 世纪的蜂蜜色石屋，最初是羊毛工人的住所，如今已成为科茨沃尔德最具代表性的画面，清澈的科恩河从村边缓缓流过，画面静谧如油画。",
+          body: "威廉·莫里斯把拜伯里称作英格兰最美的村子。阿灵顿排屋是一排 17 世纪蜂蜜色石屋，原是羊毛工人宿舍，门前科恩河很浅，适合慢走。上午十点前或傍晚人少，中午旅游车会把窄路堵住。",
+          tips: "停车位很少，建议停在村口停车场再走入。排屋是住家，不要贴着窗户拍。停留 40–60 分钟足够。",
+          links: [
+            {
+              label: "科茨沃尔德旅游局",
+              href: "https://www.cotswolds.com/",
+            },
+            { label: "中文维基", href: "https://zh.wikipedia.org/wiki/拜伯里" },
+          ],
         },
         {
           name: "水上伯顿",
           nameEn: "Bourton-on-the-Water",
           image: "images/bourton.jpg",
-          body: "被称为「科茨沃尔德的威尼斯」，清浅的温德拉什河穿村而过，五座低矮的石桥将两岸连接起来，河边绿草如茵，是村中散步、喂鸭的绝佳去处。村内还有微缩模型村等趣味景点，适合放慢脚步细细游逛。",
+          body: "温德拉什河穿村而过，五座矮石桥连着两岸草地，有「科茨沃尔德威尼斯」之称。河边可以喂鸭、坐下来吃冰淇淋。村里还有微缩模型村（Model Village），把整村按 1:9 缩了一遍。",
+          tips: "适合当作当晚住宿地。河边主街中午很挤，一早或晚饭后散步更舒服。第二天去巴斯可走 A429。",
+          links: [
+            {
+              label: "水上伯顿介绍",
+              href: "https://www.cotswolds.com/",
+            },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/Bourton-on-the-Water",
+            },
+          ],
         },
       ],
     },
@@ -210,13 +282,29 @@ window.TRIP = {
           name: "罗马浴场",
           nameEn: "The Roman Baths, Bath",
           image: "images/roman-baths.jpg",
-          body: "建于公元一世纪的古罗马温泉浴场遗址，是欧洲保存最完好的古罗马沐浴建筑群之一，绿色的浴池水面与古典石柱相映成趣。巴斯整座城市也因这处遗址与优雅的乔治王朝建筑一同被列入世界文化遗产名录。",
+          body: "公元 1 世纪的温泉神庙与浴场，是欧洲保存最好的古罗马沐浴遗迹之一。主浴池的绿水和石柱是标志画面，地下还有供热通道与祭品。巴斯老城本身是世界遗产，新月楼（Royal Crescent）值得绕过去看一眼。",
+          tips: "强烈建议官网预约分时票，现场排队经常超过一小时。馆内约 1.5–2 小时。想泡温泉去 Thermae Bath Spa，罗马浴场的水不能下。",
+          links: [
+            { label: "罗马浴场官网", href: "https://www.romanbaths.co.uk/" },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/罗马浴场_(巴斯)",
+            },
+          ],
         },
         {
           name: "巨石阵",
           nameEn: "Stonehenge",
           image: "images/stonehenge.jpg",
-          body: "新石器时代晚期至青铜时代早期建成的环状列石遗迹，巨大的石块如何被运输、竖立至今仍是未解之谜。作为英国最著名的史前遗址与世界文化遗产，巨石阵矗立于苍茫的索尔兹伯里平原之上，气氛神秘而震撼。",
+          body: "新石器至青铜时代的环状列石，如何把威尔士的蓝砂岩运到索尔兹伯里平原仍无定论。参观动线是外围步道，不能走进石圈（特殊黎明场除外）。访客中心有展览和接驳车。",
+          tips: "English Heritage 会员免票。务必网上订好时段。从巴斯开车约 1 小时；看完回巴斯过夜，或把巨石阵排在去斯特拉特福的路上。平原风大，带一件外套。",
+          links: [
+            {
+              label: "巨石阵官网",
+              href: "https://www.english-heritage.org.uk/visit/places/stonehenge/",
+            },
+            { label: "中文维基", href: "https://zh.wikipedia.org/wiki/巨石阵" },
+          ],
         },
       ],
     },
@@ -233,12 +321,35 @@ window.TRIP = {
           name: "莎士比亚故居",
           nameEn: "Shakespeare's Birthplace",
           image: "images/shakespeare.jpg",
-          body: "莎士比亚出生并度过童年的都铎式木构建筑，室内完整保留了 16 世纪的家居陈设与生活场景。小镇沿埃文河而建，风光宜人，皇家莎士比亚剧院也坐落于此，是文学爱好者不容错过的朝圣地。",
+          body: "亨利街那栋都铎木构房子是莎士比亚出生和童年的家，室内按 16 世纪布置。镇上还有安妮·海瑟薇小屋、圣三一教堂（他的墓地）和皇家莎士比亚剧院。埃文河岸适合把车停下来走一走。",
+          tips: "莎士比亚出生地信托的联票能一次走几处故居。剧院若有日场值得一看。小镇停车紧张，用官方停车场。当日还要赶到曼城，故居预留 1.5 小时比较稳。",
+          links: [
+            {
+              label: "莎士比亚信托",
+              href: "https://www.shakespeare.org.uk/",
+            },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/莎士比亚故居",
+            },
+          ],
         },
         {
           name: "曼彻斯特与老特拉福德",
           nameEn: "Manchester · Old Trafford",
-          body: "当日路程较长，傍晚抵达曼彻斯特。若赶上比赛日或开放参观，老特拉福德球场是足球迷的必去；否则可以走一走北区红砖仓库、运河与市区餐厅，为第二天进湖区养足精神。",
+          image: "images/old-trafford.jpg",
+          body: "英格兰西北工业与音乐名城。足球迷去老特拉福德看球场导览或博物馆；不看球也可以走北区（Northern Quarter）的红砖仓库、运河与独立店铺。第二天进湖区，当晚早睡比酒吧更重要。",
+          tips: "球场导览需提前在曼联官网订。比赛日周边交通会封路。市区住宿比湖区好订、也好停车（若酒店有车位）。",
+          links: [
+            {
+              label: "老特拉福德参观",
+              href: "https://www.manutd.com/en/visit-old-trafford",
+            },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/老特拉福德球场",
+            },
+          ],
         },
       ],
     },
@@ -255,7 +366,18 @@ window.TRIP = {
           name: "湖区国家公园 · 温德米尔湖 / 鲍内斯",
           nameEn: "Lake District National Park, Windermere",
           image: "images/windermere.jpg",
-          body: "英格兰面积最大的国家公园，起伏的群山与静谧的湖泊交织出如诗如画的风光，曾启发华兹华斯等浪漫主义诗人写下不朽诗篇。温德米尔湖是英格兰面积最大的天然湖泊，乘船游湖是感受湖区风光最经典的方式。鲍内斯是湖区最热闹的门户小镇之一。",
+          body: "英格兰最大的国家公园，山丘、湖泊和干石墙构成华兹华斯写过的那种风景。温德米尔是英格兰最大的天然湖，游船从鲍内斯或安布赛德出发，是第一天下午最省力的安排。鲍内斯比温德米尔镇更靠湖，码头、糖果店和湖景餐厅都集中在这里。",
+          tips: "夏季车位极紧张，尽量把车停在住的酒店，改坐巴士或船。游船当日票可在 Windermere Lake Cruises 官网买。湖区天气说变就变，防水外套必备。",
+          links: [
+            {
+              label: "湖区国家公园",
+              href: "https://www.lakedistrict.gov.uk/",
+            },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/湖区国家公园",
+            },
+          ],
         },
       ],
     },
@@ -272,7 +394,18 @@ window.TRIP = {
           name: "安布赛德",
           nameEn: "Ambleside",
           image: "images/ambleside.jpg",
-          body: "位于温德米尔湖北岸的可爱小镇，四周群山环抱，是湖区徒步爱好者的重要据点。镇上石桥小屋（Bridge House）小巧别致，是明信片上常见的经典画面，周边步道适合安排一段轻松惬意的徒步。",
+          body: "温德米尔湖北岸的徒步门户。镇中心那栋骑在小溪上的 Bridge House 只有一个房间，是湖区被拍得最多的建筑之一。从镇上可以走到斯托克吉尔瀑布（Stock Ghyll Force），往返大约一小时，适合不想开长途的一天。",
+          tips: "停车用 Ambleside 的付费停车场。若天气好，可以把车开到格拉斯米尔看华兹华斯Dove Cottage，车程十几分钟。雨天改逛羊绒店和咖啡馆。",
+          links: [
+            {
+              label: "湖区国家公园",
+              href: "https://www.lakedistrict.gov.uk/",
+            },
+            {
+              label: "维基百科",
+              href: "https://en.wikipedia.org/wiki/Ambleside",
+            },
+          ],
         },
       ],
     },
@@ -290,13 +423,29 @@ window.TRIP = {
           name: "约克大教堂",
           nameEn: "York Minster",
           image: "images/york-minster.jpg",
-          body: "北欧地区规模最大的哥特式教堂之一，始建于 13 世纪，历时 250 余年建成。教堂内的彩绘玻璃窗尺幅巨大、色彩斑斓，尤以「大东窗」最负盛名；登上塔楼，还可将约克古城的红瓦屋顶尽收眼底。",
+          body: "北欧规模最大的哥特式教堂之一，建了两百五十多年。大东窗是中世纪彩绘玻璃的巅峰。登中央塔要另买票、走很窄的旋梯，但能看见整片红瓦屋顶和城墙。",
+          tips: "登塔有人数限制，到了先订塔票。教堂本体建议 1–1.5 小时。周日有礼拜，参观时段会变。",
+          links: [
+            { label: "约克大教堂官网", href: "https://yorkminster.org/" },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/约克座堂",
+            },
+          ],
         },
         {
           name: "肉铺街",
           nameEn: "The Shambles",
           image: "images/shambles.jpg",
-          body: "约克保存最完好的中世纪街道，狭窄的石板路两旁木构建筑向内倾斜，屋檐几乎在头顶相接，古朴而独特。这里也常被拿来和《哈利波特》里的对角巷对照——走一趟就明白那种被压低的巷道感从何而来。",
+          body: "约克保存最好的中世纪肉铺街，木构楼向街心倾斜，二楼几乎能握手。现在多是纪念品店，但巷道尺度还在。常被拿来和《哈利波特》对角巷比较——去过就知道那种被压低的头顶是什么感觉。城墙可以走上 2.5 英里一圈。",
+          tips: "清晨或晚饭后走人少。想躲开人群，钻进两侧的 closes（窄巷）比主街有意思。晚上住城里，第二天北上爱丁堡走 A1。",
+          links: [
+            {
+              label: "Visit York",
+              href: "https://www.visityork.org/",
+            },
+            { label: "中文维基", href: "https://zh.wikipedia.org/wiki/肉铺街" },
+          ],
         },
       ],
     },
@@ -313,7 +462,18 @@ window.TRIP = {
           name: "爱丁堡城堡",
           nameEn: "Edinburgh Castle",
           image: "images/edinburgh-castle.jpg",
-          body: "矗立于死火山岩顶的城堡，自古便是苏格兰王室的权力象征，居高临下俯瞰整座爱丁堡老城。城堡内存放着苏格兰王室珍宝与命运石，每日整点鸣放的「一点钟礼炮」也是延续百年的传统。若傍晚才到，可先去卡尔顿山看日落，城堡第二天再进。",
+          body: "建在死火山岩顶上，俯瞰整个老城。里面有苏格兰王冠珠宝、命运石，以及每天 13:00 的一点钟礼炮（周日通常不放）。若当天傍晚才到，先去卡尔顿山看日落，城堡第二天一早就排队进。",
+          tips: "旺季门票经常售罄，必须提前在 Historic Environment Scotland 官网订。上山全是坡，穿舒服的鞋。礼炮在军械坪，13:00 前到。",
+          links: [
+            {
+              label: "爱丁堡城堡官网",
+              href: "https://www.edinburghcastle.scot/",
+            },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/爱丁堡城堡",
+            },
+          ],
         },
       ],
     },
@@ -330,13 +490,32 @@ window.TRIP = {
           name: "皇家英里",
           nameEn: "Royal Mile",
           image: "images/royal-mile.jpg",
-          body: "连接爱丁堡城堡与荷里路德宫的历史主街，全长约一英里，是老城最热闹的观光轴线。两侧密布着中世纪遗留下来的狭窄小巷（closes），街头艺人、风笛手与手工艺品店让整条街充满生机。",
+          body: "从城堡一直连接到荷里路德宫，大约一英里。主街两侧是密密的 closes 和 wynds（中世纪窄巷），风笛、羊毛店和威士忌橱窗都在这条轴上。圣吉尔斯大教堂把大街分成两段，值得进门看天花。",
+          tips: "不要只走主街：Mary King's Close 或任意一条 downhill 的巷子更有老城气味。八月艺术节期间人会翻倍，住宿和餐厅都要订。",
+          links: [
+            {
+              label: "VisitScotland",
+              href: "https://www.visitscotland.com/places-to-go/edinburgh",
+            },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/皇家一英里",
+            },
+          ],
         },
         {
           name: "亚瑟王座",
           nameEn: "Arthur's Seat",
           image: "images/arthurs-seat.jpg",
-          body: "由死火山遗迹形成的小山，是爱丁堡城内最好的观景点之一。登顶轻松徒步约需 1 至 1.5 小时，山顶可将爱丁堡全城、老城天际线与福斯湾海景尽收眼底，日落时分景色尤为动人。",
+          body: "圣玛格丽特公园里的死火山，登顶约 1–1.5 小时（视路线）。山顶能看见老城天际线、福斯湾和远处大桥。日落前上去最合适，下山记得留足光线。",
+          tips: "从 Holyrood 停车场或公园东门出发最常见。路面是泥土和岩石，雨后很滑。不必跟完最长那条棱线，主峰回程即可。",
+          links: [
+            {
+              label: "Historic Scotland 说明",
+              href: "https://www.historicenvironment.scot/visit-a-place/places/holyrood-park/",
+            },
+            { label: "中文维基", href: "https://zh.wikipedia.org/wiki/亚瑟座" },
+          ],
         },
       ],
     },
@@ -353,19 +532,46 @@ window.TRIP = {
           name: "斯特灵城堡",
           nameEn: "Stirling Castle",
           image: "images/stirling.jpg",
-          body: "扼守苏格兰中部南北交通要道的历史名城堡，曾是苏格兰独立战争中的关键据点，见证了华莱士与罗伯特·布鲁斯的传奇故事。城堡建筑融合文艺复兴风格，登高远眺可望见不远处的华莱士纪念塔。",
+          body: "卡住苏格兰南北咽喉的城堡，华莱士和罗伯特·布鲁斯的战场都在附近。建筑带明显的文艺复兴宫殿味道，城墙上能望见华莱士纪念塔。爱丁堡出发约 1 小时，作为进高地的第一站刚刚好。",
+          tips: "若当天还要赶罗蒙湖和格伦科，城堡参观压缩到 1 小时：宫殿厅 + 城墙观景即可。票在 Historic Environment Scotland 网站买。",
+          links: [
+            {
+              label: "斯特灵城堡官网",
+              href: "https://www.stirlingcastle.scot/",
+            },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/斯特灵城堡",
+            },
+          ],
         },
         {
           name: "罗蒙湖",
           nameEn: "Loch Lomond",
           image: "images/loch-lomond.jpg",
-          body: "不列颠群岛面积最大的淡水湖，湖面开阔、群峰环绕，是苏格兰高地与低地的分界线所在。湖畔风光秀丽宁静，适合稍作停留，沿湖散步或找一处观景点静静欣赏湖光山色。",
+          body: "不列颠群岛面积最大的淡水湖，也是高地与低地的分界。A82 贴着西岸走，Luss 村是最方便下车拍照的地方：石屋、湖湾、对面是本罗蒙山。不必环湖，停 20–40 分钟看一眼水面就值。",
+          tips: "Luss 停车场不大。继续北上走 A82，路窄、房车多，把速度放慢。下一站格伦科会更震撼，这里当过渡风景。",
+          links: [
+            {
+              label: "罗蒙湖与特罗萨克斯国家公园",
+              href: "https://www.lochlomond-trossachs.org/",
+            },
+            { label: "中文维基", href: "https://zh.wikipedia.org/wiki/罗蒙湖" },
+          ],
         },
         {
           name: "格伦科峡谷",
           nameEn: "Glen Coe",
           image: "images/glencoe.jpg",
-          body: "苏格兰高地最壮丽的峡谷之一，由远古冰川切割而成，陡峭的山峰与开阔的荒野交织出苍凉而震撼的景色。这里也是多部电影（包括 007 系列）的取景地，公路穿行峡谷本身就是一段令人难忘的观景体验。",
+          body: "冰川切出来的峡谷，两边是近乎垂直的山壁。A82 从谷底穿过，本身就是观景公路。《007：天幕杀机》等片在此取景。谷中有几处观景停车湾，下车吹风比在车里看更有感觉。",
+          tips: "Three Sisters 观景台几乎必停。天气差时云压得很低，反而更戏剧。不要在无停车位的路肩停。当晚住威廉堡，作为去天空岛的跳板。",
+          links: [
+            {
+              label: "NTS 格伦科",
+              href: "https://www.nts.org.uk/visit/places/glencoe",
+            },
+            { label: "中文维基", href: "https://zh.wikipedia.org/wiki/格伦科" },
+          ],
         },
       ],
     },
@@ -382,13 +588,35 @@ window.TRIP = {
           name: "艾琳多娜城堡",
           nameEn: "Eilean Donan Castle",
           image: "images/eilean-donan.jpg",
-          body: "苏格兰最上镜的城堡之一，坐落于三片湖水交汇处的小岛上，由一座石拱桥与陆地相连。城堡历史可追溯至 13 世纪，曾数次被毁又重建，无风的清晨湖面如镜，城堡倒影格外唯美，也是无数电影与摄影作品的取景地。",
+          body: "三片湖水交汇处的小岛城堡，石桥连到岸上，是苏格兰被拍照最多的城堡之一。13 世纪始建，18 世纪被毁，20 世纪初按浪漫想象重建。无风的早晨倒影最好。城堡在上岛必经的 A87 路边，停车即到。",
+          tips: "入内参观约 45 分钟；若赶路，桥头拍一张也可以。咖啡店和厕所都在停车场。继续前行过 Skye Bridge 上岛。",
+          links: [
+            {
+              label: "艾琳多娜官网",
+              href: "https://www.eileandonancastle.com/",
+            },
+            {
+              label: "维基百科",
+              href: "https://en.wikipedia.org/wiki/Eilean_Donan",
+            },
+          ],
         },
         {
           name: "老人峰",
           nameEn: "Old Man of Storr",
           image: "images/old-man-storr.jpg",
-          body: "天空岛最具标志性的奇特岩柱地貌，由远古一次巨大的山体滑坡形成，孤立的石柱在云雾中若隐若现，颇具戏剧张力。徒步至观景点往返约需 3 至 4 小时，山路较为陡峭，清晨与黄昏时分光线尤为绝美。若当日抵达较晚，可把完整徒步留到明天。",
+          body: "特洛特尼斯半岛上的岩柱，山体滑坡留下的孤立石峰。云雾里若隐若现，是天空岛的门面。完整走到最佳机位往返约 3–4 小时，坡陡、地面碎石。当天若抵达已晚，把徒步留到次日清晨，光线更好。",
+          tips: "停车场很小，九点前到。防水靴比旅游鞋有用。恶劣天气不要硬走棱线。Walkhighlands 有最新路况。",
+          links: [
+            {
+              label: "Walkhighlands 路线",
+              href: "https://www.walkhighlands.co.uk/skye/oldmanstorr.shtml",
+            },
+            {
+              label: "维基百科",
+              href: "https://en.wikipedia.org/wiki/Old_Man_of_Storr",
+            },
+          ],
         },
       ],
     },
@@ -405,12 +633,35 @@ window.TRIP = {
           name: "裙岩悬崖",
           nameEn: "The Quiraing",
           image: "images/quiraing.jpg",
-          body: "天空岛另一处令人叹为观止的地质奇观，古代山体滑坡造就了层叠起伏、宛如异星表面的奇特地貌。沿环岛公路而行，沿途风光壮阔苍茫，是徒步爱好者与摄影爱好者心目中的天空岛代表景观。",
+          body: "同样由滑坡形成，但尺度比老人峰更开阔：台地、尖岩、像褶皱的草地。单程走到经典机位约 1–2 小时，环线更长。Trotternish 环岛公路本身也是风景，车开得慢一点。",
+          tips: "停车场在山口，风极大。只走前段平台回返也足够出片。和仙女池放同一天的话，选一个深走、另一个浅看。",
+          links: [
+            {
+              label: "Walkhighlands 路线",
+              href: "https://www.walkhighlands.co.uk/skye/quiraing.shtml",
+            },
+            {
+              label: "英文维基",
+              href: "https://en.wikipedia.org/wiki/Quiraing",
+            },
+          ],
         },
         {
           name: "仙女池",
           nameEn: "Fairy Pools",
-          body: "位于库林山脚下的一串碧绿水潭与小瀑布，晴天时水色近乎宝石。步道不长，但石面湿滑，记得防水鞋。可与裙岩安排在同一环岛日，不必两头都走得很深。",
+          image: "images/fairy-pools.jpg",
+          body: "库林山脚下 Glen Brittle 的一串碧潭和小瀑布，晴天水色近乎宝石。步道不长（往返大约 1.5–2 小时到主潭），但石头长期浸水，非常滑。不必为了最深处再爬很远。",
+          tips: "防水鞋几乎是必需。停车场要收费，旺季车位排队。不要在潭里跳水，水温与暗流都不适合。",
+          links: [
+            {
+              label: "Walkhighlands 路线",
+              href: "https://www.walkhighlands.co.uk/skye/fairypools.shtml",
+            },
+            {
+              label: "英文维基",
+              href: "https://en.wikipedia.org/wiki/Fairy_Pools",
+            },
+          ],
         },
       ],
     },
@@ -427,7 +678,15 @@ window.TRIP = {
           name: "尼斯湖 / 厄克特城堡",
           nameEn: "Loch Ness · Urquhart Castle",
           image: "images/loch-ness.jpg",
-          body: "苏格兰面积最大的淡水湖之一，因「尼斯湖水怪」的传说闻名于世，湖水幽深、终年不结冰。厄克特城堡坐落于尼斯湖畔，是苏格兰历史上最具战略意义的城堡之一，曾在多次战争中反复易主，如今只留断壁残垣静静矗立湖边。",
+          body: "湖又长又深，终年不冻，水怪传说让它出名。真正值得停的是湖岸的厄克特城堡遗址：残墙对着湖面，曾经是控制大峡谷的据点。游船从因弗内斯或城堡码头出发，能把城堡和湖岸一起看。",
+          tips: "城堡票含小型展览和观景台，约 45–70 分钟。游船不是必须。当晚住因弗内斯，次日南下格拉斯哥走 A9 或 A82。",
+          links: [
+            {
+              label: "厄克特城堡官网",
+              href: "https://www.historicenvironment.scot/visit-a-place/places/urquhart-castle/",
+            },
+            { label: "中文维基", href: "https://zh.wikipedia.org/wiki/尼斯湖" },
+          ],
         },
       ],
     },
@@ -443,8 +702,19 @@ window.TRIP = {
         {
           name: "格拉斯哥市区",
           nameEn: "Glasgow",
-          image: "images/chapter-south.jpg",
-          body: "苏格兰最大城市，气质比爱丁堡更生活化。格拉斯哥大教堂是中世纪石构的代表；开尔文格罗夫艺术博物馆免费且收藏极强，适合在长途驾驶后过一个不赶路的下午。市区红砂岩建筑与西区咖啡馆也很适合随便走走。",
+          image: "images/glasgow.jpg",
+          body: "苏格兰最大城市，比爱丁堡更生活化、更红砂岩。格拉斯哥大教堂是中世纪石构；开尔文格罗夫艺术博物馆免费，收藏可以耗掉整个下午。西区咖啡馆和麦金托什的建筑适合走路看，不必再排新的「打卡清单」。",
+          tips: "长途驾驶后把这天当休息日。博物馆周一部分闭馆，出发前查一下。停车用酒店或市区停车场，不要把车停在西区窄街上过夜。",
+          links: [
+            {
+              label: "人格拉斯哥",
+              href: "https://www.visitglasgow.com/",
+            },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/格拉斯哥",
+            },
+          ],
         },
       ],
     },
@@ -461,7 +731,15 @@ window.TRIP = {
           name: "查茨沃斯庄园",
           nameEn: "Chatsworth House",
           image: "images/chatsworth.jpg",
-          body: "德文郡公爵的传世领地，是英国最具代表性的乡村庄园之一，也因电影《傲慢与偏见》中作为达西庄园取景地而广为人知。府邸内收藏着大量古典艺术珍品，巴洛克风格的花园与喷泉极尽英式庄园之美。抵达当日若偏晚，可把庄园参观放到次日清晨再出发去剑桥。",
+          body: "德文郡公爵的乡间府邸，巴洛克花园、喷泉和室内收藏都是英式庄园的教科书。2005 年版《傲慢与偏见》用它当达西的彭伯里。府邸与花园可分开买票；若抵达偏晚，把室内参观放到次日清晨再去剑桥。",
+          tips: "花园很大，至少留 2 小时。旺季必须网上订。周边 Bakewell 适合吃东西过夜。官网会公布哪些侧翼当天开放。",
+          links: [
+            { label: "查茨沃斯官网", href: "https://www.chatsworth.org/" },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/查茨沃思庄园",
+            },
+          ],
         },
       ],
     },
@@ -479,13 +757,32 @@ window.TRIP = {
           nameEn: "King's College, Cambridge",
           image: "images/kings-college.jpg",
           quote: "再别康桥",
-          body: "剑桥大学最具代表性的学院之一，创立于 1441 年。学院礼拜堂拥有全世界最大的哥特式扇形拱顶天花板，内部彩绘玻璃与唱诗班传统同样闻名遐迩。学院临康河而立，是剑桥校园中最具标志性的建筑群。",
+          body: "1441 年由亨利六世创立。礼拜堂有全世界最大的哥特式扇形拱顶之一，彩绘玻璃和圣诞夜唱诗班都很有名。学院贴着康河，从河上看礼拜堂背面，是剑桥最标志的构图。",
+          tips: "参观走游客入口，礼拜进行时可能限制拍照。学生学期与考试季部分区域关闭。和撑篙放在同一下午最顺。",
+          links: [
+            {
+              label: "国王学院参观",
+              href: "https://www.kings.cam.ac.uk/visit-kings",
+            },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/剑桥大学国王学院",
+            },
+          ],
         },
         {
           name: "康河撑篙",
           nameEn: "Punting on the River Cam",
           image: "images/punting.jpg",
-          body: "撑篙泛舟康河，是体验剑桥最经典也最惬意的方式。小船缓缓穿行于国王学院、王后学院等古老学院之间，沿途可见数学桥、叹息桥等地标，傍晚时分光线柔和，氛围格外浪漫。",
+          body: "平底船用长篙撑过学院后门：国王学院、王后学院、克莱尔学院，再经过数学桥。自己撑看起来浪漫，实际容易转圈；第一次建议雇船工，听讲解更值。傍晚光线软，比正午好看。",
+          tips: "Scudamore's 等码头在银街附近。旺季排队，可先网上订。自己撑要听清楚回头规则，撞学院墙会挨瞪。",
+          links: [
+            { label: "Scudamore's 撑篙", href: "https://www.scudamores.com/" },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/剑河",
+            },
+          ],
         },
       ],
     },
@@ -501,13 +798,36 @@ window.TRIP = {
         {
           name: "布莱顿皇家穹顶宫",
           nameEn: "Royal Pavilion, Brighton",
-          body: "乔治四世时期的海滨行宫，印度与中式装饰混搭得近乎梦幻，是布莱顿最特别的建筑。码头、卵石滩和兰恩区小店适合傍晚随便逛；把体力留给七姐妹的崖顶步道。",
+          image: "images/brighton-pavilion.jpg",
+          body: "乔治四世的海滨行宫，外表像印度伊斯兰宫殿，室内又混了大量中式装饰，是英国最放得开的一座王室建筑。看完可以去卵石滩、码头和兰恩区小店。把腿留给七姐妹。",
+          tips: "穹顶宫约 1 小时。布莱顿停车难，住下来把车放酒店。七姐妹在城东约 40 分钟车程，不要放到天黑。",
+          links: [
+            {
+              label: "皇家穹顶宫",
+              href: "https://brightonmuseums.org.uk/visit/royal-pavilion-garden/",
+            },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/皇家穹顶宫",
+            },
+          ],
         },
         {
           name: "七姐妹白崖",
           nameEn: "Seven Sisters",
           image: "images/seven-sisters.jpg",
-          body: "南英格兰最具标志性的白垩悬崖海岸线，七座连绵起伏的白色崖壁与英吉利海峡蔚蓝的海水相映成趣。沿崖顶步道徒步，视野开阔壮丽，是南岸海岸线中最经典的观景路线之一。",
+          body: "东萨塞克斯的白垩悬崖，七座起伏的白崖对着英吉利海峡。从 Seaford Head 或 Birling Gap 起步，崖顶步道视野通透。风大、崖边没有护栏，拍照往后退一步。",
+          tips: "National Trust 的 Birling Gap 有停车和厕所。单程走到 Cuckmere Haven 看河口回返是最经典的一段。悬崖会崩，不要站到边缘。",
+          links: [
+            {
+              label: "Seven Sisters 乡村公园",
+              href: "https://www.sevensisters.org.uk/",
+            },
+            {
+              label: "维基百科",
+              href: "https://en.wikipedia.org/wiki/Seven_Sisters,_Sussex",
+            },
+          ],
         },
       ],
     },
@@ -524,7 +844,18 @@ window.TRIP = {
           name: "坎特伯雷大教堂",
           nameEn: "Canterbury Cathedral",
           image: "images/canterbury.jpg",
-          body: "英国国教会的母堂，始建于 597 年，是世界文化遗产，也是中世纪欧洲最重要的朝圣圣地之一。乔叟名著《坎特伯雷故事集》正是以此地的朝圣之旅为背景，教堂内的彩绘玻璃与哥特建筑细节值得细细品味。",
+          body: "英国国教会的母堂，597 年圣奥古斯丁在此传教。托马斯·贝克特被杀后成为中世纪欧洲最重要的朝圣地之一，乔叟的《坎特伯雷故事集》就写前往这里的朝圣者。彩绘玻璃和地下墓室值得放慢脚步。",
+          tips: "门票含地面展览，登塔另算。建议 1.5 小时。看完走 M2/A2 回伦敦，避开周五下午高峰。还车、行李放酒店后再安排晚饭。",
+          links: [
+            {
+              label: "坎特伯雷大教堂官网",
+              href: "https://www.canterbury-cathedral.org/",
+            },
+            {
+              label: "中文维基",
+              href: "https://zh.wikipedia.org/wiki/坎特伯雷座堂",
+            },
+          ],
         },
       ],
     },
@@ -541,7 +872,12 @@ window.TRIP = {
           name: "伦敦，收尾",
           nameEn: "London · Farewell",
           image: "images/finale.jpg",
-          body: "用一天把没走进去的馆、没买到的茶、没再看一眼的河补上。不必再排新的景点清单——这二十天已经从大本钟走到了天空岛，又沿着白崖回到伦敦。",
+          body: "用一天把没走进去的馆、没买到的茶、没再看一眼的河补上。科芬园、牛津街或博罗市场都适合轻装走。不必再排新的景点——这二十天已经从大本钟走到天空岛，又沿着白崖回到伦敦。",
+          tips: "按航班倒推：希思罗建议留 3.5–4 小时，盖特威克约 3 小时。还车先于一切。若晚上飞机，下午可以只坐在泰晤士河边。",
+          links: [
+            { label: "Visit London", href: "https://www.visitlondon.com/" },
+            { label: "中文维基", href: "https://zh.wikipedia.org/wiki/伦敦" },
+          ],
         },
       ],
     },
